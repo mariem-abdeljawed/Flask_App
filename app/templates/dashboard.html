@@ -1,0 +1,119 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard | Flask Forecast{% endblock %}
+
+{% block content %}
+<section class="dashboard-hero card">
+    <div>
+        <p class="hero-badge">Forecast Studio</p>
+        <h2>Analyse mensuelle des prévisions</h2>
+        <p>Choisissez un produit et un modèle pour comparer prévision et quantités réelles.</p>
+    </div>
+</section>
+
+<section class="card alert-board">
+    <div class="section-head">
+        <div>
+            <h3>Notifications de couverture</h3>
+            <p>Produits non couverts entre ventes réelles et prévisions (Web/BI).</p>
+        </div>
+        <span class="status-pill" id="alert-status">Monitoring</span>
+    </div>
+    <div class="alert-grid">
+        <article class="alert-card">
+            <p>Vendus sans prévision</p>
+            <h3 id="alert-sold-not-forecast-count">0</h3>
+            <div id="alert-sold-not-forecast-list" class="alert-list"></div>
+        </article>
+        <article class="alert-card">
+            <p>Prévus sans vente</p>
+            <h3 id="alert-forecast-not-sold-count">0</h3>
+            <div id="alert-forecast-not-sold-list" class="alert-list"></div>
+        </article>
+    </div>
+</section>
+
+<section class="dashboard-layout">
+    <aside class="card control-panel">
+        <div class="section-head">
+            <div>
+                <h3>Filtres d'analyse</h3>
+                <p>Affinez la vue par produit, modèle et année.</p>
+            </div>
+        </div>
+        <form id="filters" class="filters">
+            <label>
+                Produit
+                <select name="produit_key" id="produit_key">
+                    <option value="">-- Sélectionner --</option>
+                </select>
+            </label>
+            <label>
+                Modèle
+                <select name="model" id="model">
+                    <option value="rf">Random Forest</option>
+                    <option value="prophet">Prophet</option>
+                    <option value="prophet_events">Prophet with events</option>
+                </select>
+            </label>
+            <label>
+                Année
+                <input type="number" name="year" placeholder="ex: 2025">
+            </label>
+            <button type="submit">Afficher</button>
+        </form>
+
+        <div class="stats-grid">
+            <article class="stat-card">
+                <p>Modèle actif</p>
+                <h3 id="active-model">-</h3>
+            </article>
+            <article class="stat-card">
+                <p>Produit</p>
+                <h3 id="active-product">-</h3>
+            </article>
+            <article class="stat-card">
+                <p>Lignes</p>
+                <h3 id="active-count">0</h3>
+            </article>
+            <article class="stat-card">
+                <p>Moyenne réel</p>
+                <h3 id="avg-real">-</h3>
+            </article>
+            <article class="stat-card">
+                <p>Moyenne forecast</p>
+                <h3 id="avg-forecast">-</h3>
+            </article>
+        </div>
+    </aside>
+
+    <section class="card data-panel">
+        <div class="section-head">
+            <div>
+                <h3>Résultats</h3>
+                <p>Comparaison entre réel et forecast sélectionné.</p>
+            </div>
+            <p id="status" class="status-chip">Prêt.</p>
+        </div>
+        <div id="empty-state" class="empty-state hidden">
+            Aucun résultat pour les filtres sélectionnés.
+        </div>
+        <div class="table-wrap">
+            <table id="results-table">
+                <thead>
+                    <tr>
+                        <th>produit_key</th>
+                        <th>year</th>
+                        <th>month</th>
+                        <th>real_quantity</th>
+                        <th id="selected-model-header">selected_forecast</th>
+                        <th>delta</th>
+                    </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+        </div>
+    </section>
+</section>
+<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+{% endblock %}

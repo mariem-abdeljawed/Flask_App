@@ -1,0 +1,120 @@
+{% extends "base.html" %}
+
+{% block title %}Administration | Flask Forecast{% endblock %}
+
+{% block content %}
+<section class="dashboard-hero card">
+    <div>
+        <p class="hero-badge">Administration</p>
+        <h2>Espace administrateur</h2>
+        <p>Gestion des comptes utilisateur et accès rapide à la plateforme.</p>
+    </div>
+</section>
+
+<section class="stats-grid">
+    <article class="stat-card">
+        <p>Utilisateur connecté</p>
+        <h3>{{ current_username }}</h3>
+    </article>
+    <article class="stat-card">
+        <p>Role</p>
+        <h3>Administrateur</h3>
+    </article>
+    <article class="stat-card">
+        <p>Etat session</p>
+        <h3>Active</h3>
+    </article>
+</section>
+
+<section class="card">
+    <div class="section-head">
+        <div>
+            <h3>Créer un compte utilisateur</h3>
+            <p>Le nouvel utilisateur pourra se connecter immédiatement avec le mot de passe défini.</p>
+        </div>
+    </div>
+    {% if error %}
+    <p class="warning-text">{{ error }}</p>
+    {% endif %}
+    {% if success %}
+    <p class="status-chip">{{ success }}</p>
+    {% endif %}
+    <form method="post" class="auth-form admin-user-form">
+        <label>
+            Nom d'utilisateur
+            <input type="text" name="new_username" required minlength="3" autocomplete="off">
+        </label>
+        <label>
+            E-mail
+            <input type="email" name="new_email" required autocomplete="off">
+        </label>
+        <label>
+            Mot de passe initial
+            <input type="password" name="new_password" required minlength="4" autocomplete="new-password">
+        </label>
+        <button type="submit" class="btn btn-primary">Créer le compte</button>
+    </form>
+</section>
+
+<section class="card">
+    <div class="section-head">
+        <div>
+            <h3>Comptes enregistrés</h3>
+            <p>Liste des utilisateurs (sans mot de passe).</p>
+        </div>
+    </div>
+    <div class="table-wrap">
+        <table class="admin-users-table">
+            <thead>
+                <tr>
+                    <th>Utilisateur</th>
+                    <th>E-mail</th>
+                    <th>Rôle</th>
+                    <th>Actif</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for u in users %}
+                <tr>
+                    <td>{{ u.username }}</td>
+                    <td>{{ u.email or "—" }}</td>
+                    <td>{{ u.role }}</td>
+                    <td>{% if u.is_verified %}Oui{% else %}Non{% endif %}</td>
+                    <td>
+                        {% if u.username != current_username %}
+                        <form method="post"
+                              action="{{ url_for('main.admin_delete_user', username=u.username) }}"
+                              onsubmit="return confirm('Êtes-vous sûr de vouloir supprimer l\'utilisateur « {{ u.username }} » ? Cette action est irréversible.');"
+                              style="display:inline;">
+                            <button type="submit" class="btn btn-danger btn-sm">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                     stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                                     style="vertical-align:middle;margin-right:4px;">
+                                    <polyline points="3 6 5 6 21 6"/>
+                                    <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>
+                                    <line x1="10" y1="11" x2="10" y2="17"/>
+                                    <line x1="14" y1="11" x2="14" y2="17"/>
+                                </svg>
+                                Supprimer
+                            </button>
+                        </form>
+                        {% else %}
+                        <span class="text-muted">—</span>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</section>
+
+<section class="card">
+    <h3>Actions rapides</h3>
+    <div class="hero-actions">
+        <a class="btn btn-primary" href="{{ url_for('main.dashboard') }}">Ouvrir Dashboard Web</a>
+        <a class="btn btn-secondary" href="{{ url_for('main.powerbi') }}">Ouvrir Power BI</a>
+    </div>
+</section>
+{% endblock %}

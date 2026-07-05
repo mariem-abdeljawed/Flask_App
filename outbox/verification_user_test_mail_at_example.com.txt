@@ -1,0 +1,7 @@
+Mode local (pas de SMTP configure)
+
+To: user_test_mail@example.com
+Subject: Verification de votre compte
+
+Lien de verification:
+http://127.0.0.1:5000/verify-email/.eJyrViotTi3KS8xNVbICM-NLUotL4nMTM3OUdJRSwTS6hENqRWJuQU6qXnJ-rlItACzmGGo.aeZ3ow.SACcs3JJaRMlDOARR7Cb66CWP0o

@@ -1,0 +1,90 @@
+{% extends "base.html" %}
+
+{% block title %}Power BI | Flask Forecast{% endblock %}
+
+{% block content %}
+<section class="dashboard-hero card">
+    <div>
+        <p class="hero-badge">Business Intelligence</p>
+        <h2>Dashboards Power BI</h2>
+        <p>Accès structuré par page pour la lecture historique et prévisionnelle.</p>
+    </div>
+</section>
+
+<section class="card alert-board compact">
+    <div class="section-head">
+        <div>
+            <h3>Notifications Web/BI</h3>
+            <p>Couverture des produits entre ventes et prévisions.</p>
+        </div>
+        <span class="status-pill" id="bi-alert-status">Monitoring</span>
+    </div>
+    <div class="alert-grid">
+        <article class="alert-card">
+            <p>Vendus sans prévision</p>
+            <h3 id="bi-alert-sold-not-forecast-count">0</h3>
+        </article>
+        <article class="alert-card">
+            <p>Prévus sans vente</p>
+            <h3 id="bi-alert-forecast-not-sold-count">0</h3>
+        </article>
+    </div>
+</section>
+
+<section class="card powerbi-layout">
+    <aside class="powerbi-sidebar">
+        <h3>Dashboards</h3>
+        <p class="sidebar-caption">Navigation par rapport</p>
+        {% for page in pages %}
+        <a
+            class="sidebar-link {% if active_view == page.key %}active{% endif %}"
+            href="{{ url_for('main.powerbi', view=page.key) }}">
+            {{ page.name }}
+        </a>
+        {% endfor %}
+    </aside>
+
+    <div class="powerbi-content">
+        <div class="section-head">
+            <div>
+                <h2>Dashboard {{ active_page.name }}</h2>
+                <p>Visualisation intégrée en mode lecture.</p>
+            </div>
+            {% if active_url %}
+            <a class="btn btn-outline" href="{{ active_url }}" target="_blank" rel="noopener noreferrer">Ouvrir dans Power BI</a>
+            {% endif %}
+        </div>
+        {% if active_url %}
+        <div class="powerbi-frame-wrap">
+            <iframe
+                title="Power BI Dashboard"
+                src="{{ active_url }}"
+                frameborder="0"
+                allowfullscreen="true">
+            </iframe>
+        </div>
+        {% else %}
+        <p class="warning-text">
+            URL non configurée pour <strong>{{ active_page.name }}</strong>.
+            Configurez <code>POWERBI_PAGES</code> ou les URLs dédiées dans <code>.env</code>.
+        </p>
+        {% endif %}
+    </div>
+</section>
+<script>
+async function loadBiAlerts() {
+    const year = new Date().getFullYear();
+    try {
+        const response = await fetch(`/api/alerts/coverage?year=${year}&limit=5`);
+        const payload = await response.json();
+        if (!response.ok) throw new Error(payload.error || "Erreur alerts");
+        document.getElementById("bi-alert-sold-not-forecast-count").textContent = payload.sold_not_forecast_count ?? 0;
+        document.getElementById("bi-alert-forecast-not-sold-count").textContent = payload.forecast_not_sold_count ?? 0;
+        document.getElementById("bi-alert-status").textContent = "Actif";
+    } catch (error) {
+        document.getElementById("bi-alert-status").textContent = "Erreur";
+    }
+}
+loadBiAlerts();
+</script>
+{% endblock %}

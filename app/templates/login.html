@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+
+{% block title %}Login | Flask Forecast{% endblock %}
+
+{% block content %}
+<section class="card auth-card">
+    <h2>Connexion</h2>
+    <p>Connectez-vous pour accéder au dashboard.</p>
+    {% if info %}
+    <p class="status-chip">{{ info }}</p>
+    {% endif %}
+    {% if error %}
+    <p class="warning-text">{{ error }}</p>
+    {% endif %}
+    <form method="post" class="auth-form">
+        <label>
+            Username
+            <input type="text" name="username" required>
+        </label>
+        <label>
+            Password
+            <input type="password" name="password" required>
+        </label>
+        <button type="submit">Se connecter</button>
+    </form>
+    <p class="muted-text">Les comptes utilisateur sont créés par un administrateur. Si vous n’avez pas d’accès, contactez l’admin.</p>
+</section>
+{% endblock %}

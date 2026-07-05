@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+
+{% block title %}Accueil | Flask Interface{% endblock %}
+
+{% block content %}
+<section class="hero-card">
+    <p class="hero-badge">Plateforme prête</p>
+    <h2>Pilotage des ventes et prévisions</h2>
+    <p>
+        L’application centralise les analyses prévisionnelles (RF, Prophet, Prophet events)
+        et vos dashboards Power BI dans une interface unique, claire et rapide.
+    </p>
+    <div class="hero-actions">
+        <a class="btn btn-primary" href="{{ url_for('main.dashboard') }}">Ouvrir Forecast Dashboard</a>
+        <a class="btn btn-secondary" href="{{ url_for('main.powerbi') }}">Ouvrir Dashboards Power BI</a>
+    </div>
+    <div class="hero-brand">
+        <img src="{{ url_for('static', filename='img/maisonduweb-logo.png') }}" alt="MaisonDuWeb">
+        <span>Powered by MaisonDuWeb</span>
+    </div>
+</section>
+
+<section class="stats-grid home-grid">
+    <article class="stat-card">
+        <p>Module API</p>
+        <h3>Actif</h3>
+    </article>
+    <article class="stat-card">
+        <p>Connexion SQL Server</p>
+        <h3>Configurée</h3>
+    </article>
+    <article class="stat-card">
+        <p>Visualisation</p>
+        <h3>Power BI + Web</h3>
+    </article>
+</section>
+
+<section class="feature-grid">
+    <article class="feature-card">
+        <h3>Forecast Comparatif</h3>
+        <p>Comparez rapidement RF, Prophet et Prophet Events par produit et par période.</p>
+    </article>
+    <article class="feature-card">
+        <h3>BI Centralisée</h3>
+        <p>Accédez aux dashboards historiques et prévisionnels depuis une sidebar claire.</p>
+    </article>
+    <article class="feature-card">
+        <h3>Expérience Utilisateur</h3>
+        <p>Design orienté lisibilité avec états visuels, navigation active et responsive.</p>
+    </article>
+</section>
+{% endblock %}

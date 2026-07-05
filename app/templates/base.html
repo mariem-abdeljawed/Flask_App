@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}Flask Interface{% endblock %}</title>
+    <link rel="icon" type="image/png" href="{{ url_for('static', filename='img/maisonduweb-logo.png') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+</head>
+<body>
+    <header class="topbar">
+        <div class="container topbar-inner">
+            <div class="brand-block">
+                <img class="brand-logo" src="{{ url_for('static', filename='img/maisonduweb-logo.png') }}" alt="MaisonDuWeb logo">
+                <div>
+                <p class="brand-kicker">Forecast Platform</p>
+                <h1>Projet Flask Forecast</h1>
+                </div>
+            </div>
+            <div class="topbar-right">
+                <nav class="nav">
+                    <a class="{% if request.path == url_for('main.home') %}active{% endif %}" href="{{ url_for('main.home') }}">Accueil</a>
+                    {% if is_authenticated %}
+                    <a class="{% if request.path.startswith('/dashboard') %}active{% endif %}" href="{{ url_for('main.dashboard') }}">Dashboard</a>
+                    {% endif %}
+                    {% if is_authenticated %}
+                    <a class="{% if request.path.startswith('/powerbi') %}active{% endif %}" href="{{ url_for('main.powerbi') }}">Power BI</a>
+                    {% endif %}
+                    {% if is_admin_authenticated %}
+                    <a class="{% if request.path.startswith('/admin') %}active{% endif %}" href="{{ url_for('main.admin') }}">Administration</a>
+                    {% endif %}
+                </nav>
+                {% if is_authenticated %}
+                <a class="auth-link" href="{{ url_for('main.logout') }}">Logout ({{ current_username }})</a>
+                {% else %}
+                <a class="auth-link" href="{{ url_for('main.login') }}">Login</a>
+                {% endif %}
+                <span class="status-pill">System Online</span>
+            </div>
+        </div>
+    </header>
+    <main class="container main-content">
+        {% block content %}{% endblock %}
+    </main>
+    <footer class="site-footer">
+        <div class="container">
+            <p>Flask Forecast Platform - Dashboard & BI Workspace</p>
+        </div>
+    </footer>
+</body>
+</html>

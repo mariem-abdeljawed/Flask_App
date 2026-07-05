@@ -1,0 +1,51 @@
+{
+  "users": [
+    {
+      "username": "admin",
+      "password_hash": "scrypt:32768:8:1$XSTTUHe9gVReAAlP$35f963dd3a2e9eb4f6b24355ff1230bb756630b6d7e73cdf1ef0490c8c6d9737b445881701b6ee4fe3c46c74e62ee5db2aa6944f2b3eb34bc484c21ba0657123",
+      "role": "admin"
+    },
+    {
+      "username": "aziz",
+      "email": "azizbenmsellem123@gmail.com",
+      "password_hash": "scrypt:32768:8:1$1zh6E0OP2eQYiTNg$45e810c62eb05f96e6be51d16d53c440cd7685a0887aeb0a55701b6c8f0aca5ae976359a1f4a16d5672c938d18ca4b656b5159bf0d9757445f239d060530d568",
+      "role": "user",
+      "is_verified": false
+    },
+    {
+      "username": "Mahdi chaouch",
+      "email": "khaled.sfaxi@deltacuisine.com",
+      "password_hash": "scrypt:32768:8:1$iu0mCuAUr2iPHgjS$67f3a14db56feb72823a79cda20735ec4d29ef4f1911eca42fc06631fcd1fb1c63e957e9f7c1d5b771b1a1088d9a5468c03e03b9fec6eb3451436612b83c1873",
+      "role": "user",
+      "is_verified": false
+    },
+    {
+      "username": "firas",
+      "email": "firasruine@gmail.com",
+      "password_hash": "scrypt:32768:8:1$L6M9OsDA8eMYLFzI$01201a0789e6bb82863ac4818c498b34073fde3db87622e6f801fed5ae033993376051c053507f85c58ad47b05e8801acc5b6479d9eab7254b64253d3e8f8565",
+      "role": "user",
+      "is_verified": false
+    },
+    {
+      "username": "hela",
+      "email": "helaelbach@gmail.com",
+      "password_hash": "scrypt:32768:8:1$fiYsnlp9zJoCYA7w$93cd5ec3789b63ae9f5e5f4a920ed6a1b9c392394507e30742ec182b90d827c4aa8dec184a09c99dc6add399f718b59cf93c2b55e09b897c75288650fd83dade",
+      "role": "user",
+      "is_verified": false
+    },
+    {
+      "username": "amal",
+      "email": "amalamira111@gmail.com",
+      "password_hash": "scrypt:32768:8:1$CaiGiPUulfIZS2Lr$cdac835aba496aa345b0458ea44313b7db735fc656c3beac1a491ea839c6fc48115dc3665b7d2d87cbf260feb966e54eff7e6963f3a56ac2f55e3a37f501cd7d",
+      "role": "user",
+      "is_verified": true
+    },
+    {
+      "username": "amaal",
+      "email": "amalamera111@gmail.com",
+      "password_hash": "scrypt:32768:8:1$8DMZlGS20yZw4LAp$371f3858c44793b3a93d8384d03f911920fb4ce65cad191de4546ae25ec53a7d0069760ab9c6f4c6b131aab4d580b91192998922caa4754846f14e67053e0c9b",
+      "role": "user",
+      "is_verified": true
+    }
+  ]
+}
